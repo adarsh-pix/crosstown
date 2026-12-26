@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crosstown: bus, metro and train</title>
-<meta name="claude:search" content="Website for Crosstown, a phone app that shows city buses, metro and suburban trains on one map in nine Indian cities. Read what the app does, switch the 3D station scene between bus, metro and train, follow one trip down a route line, and turn a 3D bus from each city. Bold yellow, blue and purple transit look. Also known as: app landing page, product page.">
+<meta name="claude:search" content="Website for Crosstown, a phone app that shows city buses, metro and suburban trains on one map in nine Indian cities. Follow one trip down an illustrated street map, read every feature laid out like a metro map, swipe through app screens, and turn a 3D bus in front of each city's landmark. Bold yellow, blue and purple transit look. Also known as: app landing page, product page.">
 <meta name="description" content="Crosstown shows city buses, metro and suburban trains on one map, with live bus times in Chennai and timetables for eight more Indian cities.">
 <meta property="og:title" content="Crosstown: bus, metro and train">
 <meta property="og:description" content="City buses, metro and suburban trains on one map.">
@@ -17,12 +17,13 @@
 <header class="top">
   <nav aria-label="Main">
     <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="40" height="40">Crosstown</a>
-    <div class="links"><a href="#trip">Features</a><a href="#cities">Cities</a><a href="#questions">Questions</a></div>
+    <div class="links"><a href="#features">Features</a><a href="#cities">Cities</a><a href="#questions">Questions</a></div>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero">
+    <svg class="back" id="hero-back" aria-hidden="true"></svg>
     <div class="hero-text">
       <h1>See what’s coming, and when to leave</h1>
       <p>Crosstown puts city buses, metro and suburban trains on one map. It’s made for nine Indian cities, with live buses in Chennai.</p>
@@ -38,51 +39,50 @@
   </section>
 
   <section class="trip" id="trip">
+    <svg class="map" id="map" aria-hidden="true"></svg>
     <div class="wrap">
-      <h2>One trip, start to finish</h2>
-      <p class="lede">Here is where Crosstown helps along the way.</p>
+      <div class="intro"><h2>One trip, start to finish</h2>
+      <p>Follow the bus down the page to see where Crosstown helps along the way.</p></div>
       <div class="route" id="route">
-        <svg aria-hidden="true"><path class="busline"/><path class="metroline"/></svg>
+        <svg aria-hidden="true"><path class="case"/><path class="busline"/><path class="metroline"/></svg>
         <img class="rider" src="img/marker-ordinary.webp" alt="" width="220" height="400">
 
         <article class="leg">
-          <div class="say"><i></i><h3>Before you leave, compare routes</h3>
-            <p>Search for a place, a street or a station. Crosstown finds ways to get there by bus, metro, train and on foot, and shows how long each one takes.</p></div>
-          <div class="phone"><img src="img/screen-plan.webp" width="720" height="1600" loading="lazy" alt="The trip planner, showing a 49 minute metro trip from central Chennai to Chennai Airport."></div>
+          <div class="say"><i></i><div class="card"><h3>Before you leave, compare routes</h3>
+            <p>Say where you’re going. Crosstown finds ways there by bus, metro, train and on foot, with the time, the changes and the fare for each.</p></div></div>
+          <div class="phone"><img src="img/screen-plan.webp" width="692" height="1498" loading="lazy" alt="The trip planner: 22 minutes by bus 41D for about 5 rupees, or 33 minutes by metro for 20 rupees."></div>
         </article>
 
         <article class="leg">
-          <div class="say"><i></i><h3>See the buses around you</h3>
-            <p>Home opens on a map of what’s moving nearby. Each bus carries its route number and is drawn in the colours it wears on the street.</p></div>
+          <div class="say"><i></i><div class="card"><h3>See the buses around you</h3>
+            <p>Home opens on a map of what’s moving nearby. Each bus carries its route number and is drawn in the colours it wears on the street.</p></div></div>
           <div class="phone"><img src="img/screen-home.webp" width="720" height="1600" loading="lazy" alt="The home screen, with 16 live buses on a map of central Chennai."></div>
         </article>
 
         <article class="leg">
-          <div class="say"><i></i><h3>Follow the one you want</h3>
-            <p>Tap a bus to see where it is and when it gets to your stop. Already on board? Type the number painted on the bus, then tap “I’m riding this”.</p></div>
+          <div class="say"><i></i><div class="card"><h3>Follow the one you want</h3>
+            <p>Tap a bus to see where it is, when it reaches your stop and which ones come after it. If it’s running late, you’ll see by how much.</p></div></div>
           <div class="phone"><img src="img/screen-track.webp" width="720" height="1600" loading="lazy" alt="Bus 17D being tracked, with a 3D picture of the bus and its arrival time."></div>
         </article>
 
         <article class="leg">
-          <div class="say"><i></i><h3>Get a nudge before your stop</h3>
-            <p>Choose where you’re getting off. Your phone alerts you about 3 minutes before you arrive, so you can look out of the window instead of at a map.</p></div>
-          <div class="phone lock" role="img" aria-label="Example alert on a phone: Guindy is next. 21G reaches Guindy in about 3 minutes.">
-            <time>6:12</time>
-            <div class="note"><img src="img/logo.svg" alt="" width="40" height="40"><div><b>Guindy is next</b><span>21G reaches Guindy in about 3 minutes.</span></div></div>
-            <img class="art" src="img/bus.webp" alt="" width="900" height="440">
-          </div>
+          <div class="say"><i></i><div class="card"><h3>On board, know when to get off</h3>
+            <p>Tap “I’m riding this” and pick your stop. You’ll see the minutes and stops left, and your phone alerts you about 3 minutes before you arrive.</p></div></div>
+          <div class="phone alerting"><img src="img/screen-ride.webp" width="692" height="1498" loading="lazy" alt="The ride screen: 14 minutes to Airport, arriving at 8:25 am, 4 stops left, ticket 30 rupees.">
+            <div class="note" role="img" aria-label="Example alert: Airport is next. Blue reaches Airport in about 3 minutes."><img src="img/logo.svg" alt="" width="40" height="40"><div><b>Airport is next</b><span>Blue reaches Airport in about 3 minutes.</span></div></div></div>
         </article>
 
-        <article class="leg" data-change>
-          <div class="say"><i></i><h3>Change to the metro or a train</h3>
-            <p>Each station lists its next departures in both directions. On holidays, when Chennai’s metro runs a different timetable, the times follow it.</p></div>
-          <div class="phone"><img src="img/screen-metro-screen.webp" width="720" height="1600" loading="lazy" alt="The metro screen, with the next Blue line trains at Thousand Lights and AG-DMS."></div>
+        <article class="leg">
+          <div class="say"><i></i><div class="card"><h3>Change to the metro or a train</h3>
+            <p>Open any station to see what leaves next, each way. The name on the wall is your station’s, and the train wears its line’s colour.</p></div></div>
+          <div class="phone"><img src="img/screen-station.webp" width="692" height="1498" loading="lazy" alt="Guindy metro station with a Blue line train pulling in, and the next departures to Wimco Nagar Depot and Airport."></div>
         </article>
       </div>
     </div>
   </section>
 
   <section class="truth" aria-labelledby="truth-h">
+    <svg class="stars" id="stars" aria-hidden="true"></svg>
     <div class="wrap">
       <h2 id="truth-h">You always know which times are live</h2>
       <div class="pair">
@@ -99,6 +99,23 @@
       </div>
       <p class="small">Example departures.</p>
     </div>
+    <div class="night" aria-hidden="true"><svg id="night"></svg><div class="viaduct"></div><span class="el"><img src="img/metro.webp" alt=""></span></div>
+  </section>
+
+  <section class="all" id="features">
+    <svg class="net" id="net" aria-hidden="true"></svg>
+    <div class="wrap">
+      <h2>Everything in the app, line by line</h2>
+      <div class="lines" id="lines"></div>
+      <div class="speaks"><p>Speaks six languages</p>
+        <p class="langs"><span lang="en">English</span> <span lang="hi">हिन्दी</span> <span lang="ta">தமிழ்</span> <span lang="te">తెలుగు</span> <span lang="kn">ಕನ್ನಡ</span> <span lang="ml">മലയാളം</span></p></div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-labelledby="gallery-h">
+    <div class="wrap head"><h2 id="gallery-h">More screens from the app</h2>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous screens"></button><button type="button" id="next" aria-label="More screens"></button></div></div>
+    <div class="reel" id="reel" tabindex="0" role="region" aria-label="App screens"></div>
   </section>
 
   <section class="cities" id="cities">
@@ -107,28 +124,14 @@
       <div class="garage">
         <div class="list" id="list" role="group" aria-label="Choose a city"></div>
         <div class="stand">
+          <div class="stage">
+          <svg class="place" id="place" aria-hidden="true"></svg>
           <div class="bus" id="bus" role="slider" tabindex="0" aria-label="Turn the 3D bus" aria-valuemin="0" aria-valuemax="355" aria-valuenow="40"></div>
           <div class="road"></div>
+          </div>
           <div class="about" aria-live="polite"><h3 id="cname"></h3><p id="cinfo"></p></div>
           <p class="small">Drag the bus to turn it.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="more">
-    <div class="wrap">
-      <div class="fares"><div class="phone"><img src="img/screen-fares.webp" width="720" height="1600" loading="lazy" alt="The ticket prices screen, listing bus and metro fares."></div></div>
-      <div>
-        <h2>The small things that help</h2>
-        <dl>
-          <div><dt>Ticket prices</dt><dd>Look up bus, metro and train fares in Chennai. When you’re ready to buy, Crosstown opens the official app.</dd></div>
-          <div><dt>Works without a signal</dt><dd>Timetables stay on your phone. Only live buses, maps and place search need the internet.</dd></div>
-          <div><dt>Easy to read</dt><dd>Large times, a typeface drawn for people with low vision, and a dark mode for the late bus home.</dd></div>
-          <div><dt>No account, no ads</dt><dd>There’s nothing to sign up for. Your saved stops and searches are kept on your phone.</dd></div>
-        </dl>
-        <p class="speaks">Speaks six languages</p>
-        <p class="langs"><span lang="en">English</span> <span lang="hi">हिन्दी</span> <span lang="ta">தமிழ்</span> <span lang="te">తెలుగు</span> <span lang="kn">ಕನ್ನಡ</span> <span lang="ml">മലയാളം</span></p>
       </div>
     </div>
   </section>
@@ -148,6 +151,7 @@
 </main>
 
 <footer>
+  <svg class="back" id="foot-back" aria-hidden="true"></svg>
   <div class="wrap">
     <h2>Your next ride is already on its way</h2>
     <div class="stores"></div>
@@ -160,6 +164,7 @@
   </div></div>
 </footer>
 
+<script src="art.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
