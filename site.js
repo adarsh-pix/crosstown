@@ -96,7 +96,7 @@
   // ---- What the app does, six lines of six
   const features = [
     ['Around you', '#FFC21A', '#0E1116', [
-      ['Buses, live on a map', 'Chennai’s MTC buses move with their own GPS, refreshed every 30 seconds.'],
+      ['Buses, live on a map', 'In six cities, buses move with their own GPS, refreshed every 30 seconds.'],
       ['A circle you can move', 'Slide or zoom the map to see every bus, train and stop inside it.'],
       ['Next departures', 'The stops nearest you, with minutes to go for each line and direction.'],
       ['Search for anything', 'A route, a stop, a station, or the number painted on a bus.'],
@@ -194,14 +194,14 @@
   // ---- The cities. Each bus is one picture holding 72 views, 5 degrees apart (src/components/BusModel.tsx).
   const cities = [
     ['Chennai', 'ordinary', '#86302A', 'MTC buses with live GPS, plus the metro and suburban trains'],
-    ['Bengaluru', 'bmtc', '#1F5FB8', 'BMTC buses and Namma Metro'],
-    ['Delhi NCR', 'dtc', '#1C73AB', 'DTC buses, Delhi Metro, suburban trains and Namo Bharat'],
-    ['Mumbai', 'best', '#C41F26', 'BEST and other city buses, Mumbai Metro and the local trains'],
-    ['Hyderabad', 'tgsrtc', '#B8222A', 'TGSRTC buses and Hyderabad Metro'],
+    ['Bengaluru', 'bmtc', '#1F5FB8', 'BMTC buses with live GPS, plus Namma Metro'],
+    ['Delhi NCR', 'dtc', '#1C73AB', 'DTC buses with live GPS, plus Delhi Metro, suburban trains and Namo Bharat'],
+    ['Mumbai', 'best', '#C41F26', 'BEST and other city buses, many with live GPS, plus Mumbai Metro and the local trains'],
+    ['Hyderabad', 'tgsrtc', '#B8222A', 'TGSRTC buses, some with live GPS, plus Hyderabad Metro'],
     ['Kolkata', 'wbtc', '#2068AE', 'State and private buses, the metro and suburban trains'],
     ['Kochi', 'kochi', '#1A7841', 'City buses and Kochi Metro'],
     ['Pune', 'pmpml', '#2F7D28', 'PMPML buses and Pune Metro'],
-    ['Ahmedabad', 'janmarg', '#B9530F', 'AMTS and Janmarg buses, and Ahmedabad Metro'],
+    ['Ahmedabad', 'janmarg', '#B9530F', 'AMTS and Janmarg buses, some with live GPS, plus Ahmedabad Metro'],
   ];
   const model = $('#bus'), list = $('#list'), section = $('#cities');
   const FACING = 8, VIEWS = 72;
