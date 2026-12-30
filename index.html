@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crosstown: bus, metro and train</title>
-<meta name="claude:search" content="Website for Crosstown, a phone app that shows city buses, metro and suburban trains on one map in nine Indian cities. Follow one trip down an illustrated street map, read every feature laid out like a metro map, swipe through app screens, and turn a 3D bus in front of each city's landmark. Bold yellow, blue and purple transit look. Also known as: app landing page, product page.">
+<meta name="claude:search" content="Website for Crosstown, a phone app that shows city buses, metro and suburban trains on one map in nine Indian cities. The page scrolls over a flat street map of central Chennai with a few buses and trains driving their real routes. Read every feature laid out like a metro map, swipe through app screens, and spin a 3D bus in front of each city’s landmark. Also known as: app landing page, product page.">
 <meta name="description" content="Crosstown shows city buses, metro and suburban trains on one map, with live buses in Chennai, Bengaluru, Delhi, Mumbai, Hyderabad and Ahmedabad, and timetables for nine Indian cities.">
 <meta property="og:title" content="Crosstown: bus, metro and train">
 <meta property="og:description" content="City buses, metro and suburban trains on one map.">
@@ -12,7 +12,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-mode="bus">
+<body>
 
 <header class="top">
   <nav aria-label="Main">
@@ -22,64 +22,90 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <svg class="back" id="hero-back" aria-hidden="true"></svg>
-    <div class="hero-text">
-      <h1>See what’s coming, and when to leave</h1>
-      <p>Crosstown puts city buses, metro and suburban trains on one map. It’s made for nine Indian cities, with live buses in six of them.</p>
-      <div class="modes" role="group" aria-label="Choose a kind of transport">
-        <button type="button" data-mode="bus" aria-pressed="true">Bus</button>
-        <button type="button" data-mode="metro" aria-pressed="false">Metro</button>
-        <button type="button" data-mode="train" aria-pressed="false">Train</button>
+  <!-- The map stays put, flat, while this part of the page scrolls over it -->
+  <div class="story">
+    <div class="ground" id="chennai" aria-hidden="true"></div>
+
+    <section class="hero">
+      <div class="panel">
+        <h1>See what’s coming, and when to leave</h1>
+        <p>Crosstown puts city buses, metro and suburban trains on one map. It’s made for nine Indian cities, with live buses in six of them.</p>
+        <p class="try">This is Chennai. Point at a bus or train, or tap it, to see where it’s going.</p>
+        <div class="stores"></div>
       </div>
-      <p class="says" id="says" aria-live="polite">Watch your bus move on the map, and see when it reaches your stop.</p>
-      <div class="stores"></div>
-    </div>
-    <div class="scene" id="scene" aria-hidden="true"></div>
-  </section>
+    </section>
 
-  <section class="trip" id="trip">
-    <svg class="map" id="map" aria-hidden="true"></svg>
-    <div class="wrap">
-      <div class="intro"><h2>One trip, start to finish</h2>
-      <p>Follow the bus down the page to see where Crosstown helps along the way.</p></div>
-      <div class="route" id="route">
-        <svg aria-hidden="true"><path class="case"/><path class="busline"/><path class="metroline"/></svg>
-        <img class="rider" src="img/marker-ordinary.webp" alt="" width="220" height="400">
-
-        <article class="leg">
-          <div class="say"><i></i><div class="card"><h3>Before you leave, compare routes</h3>
-            <p>Say where you’re going. Crosstown finds ways there by bus, metro, train and on foot, with the time, the changes and the fare for each.</p></div></div>
-          <div class="phone"><img src="img/screen-plan.webp" width="692" height="1498" loading="lazy" alt="The trip planner: 22 minutes by bus 41D for about 5 rupees, or 33 minutes by metro for 20 rupees."></div>
-        </article>
-
-        <article class="leg">
-          <div class="say"><i></i><div class="card"><h3>See the buses around you</h3>
-            <p>Home opens on a map of what’s moving nearby. Each bus carries its route number and is drawn in the colours it wears on the street.</p></div></div>
-          <div class="phone"><img src="img/screen-home.webp" width="720" height="1600" loading="lazy" alt="The home screen, with 16 live buses on a map of central Chennai."></div>
-        </article>
-
-        <article class="leg">
-          <div class="say"><i></i><div class="card"><h3>Follow the one you want</h3>
-            <p>Tap a bus to see where it is, when it reaches your stop and which ones come after it. If it’s running late, you’ll see by how much.</p></div></div>
-          <div class="phone"><img src="img/screen-track.webp" width="720" height="1600" loading="lazy" alt="Bus 17D being tracked, with a 3D picture of the bus and its arrival time."></div>
-        </article>
-
-        <article class="leg">
-          <div class="say"><i></i><div class="card"><h3>On board, know when to get off</h3>
-            <p>Tap “I’m riding this” and pick your stop. You’ll see the minutes and stops left, and your phone alerts you about 3 minutes before you arrive.</p></div></div>
-          <div class="phone alerting"><img src="img/screen-ride.webp" width="692" height="1498" loading="lazy" alt="The ride screen: 14 minutes to Airport, arriving at 8:25 am, 4 stops left, ticket 30 rupees.">
-            <div class="note" role="img" aria-label="Example alert: Airport is next. Blue reaches Airport in about 3 minutes."><img src="img/logo.svg" alt="" width="40" height="40"><div><b>Airport is next</b><span>Blue reaches Airport in about 3 minutes.</span></div></div></div>
-        </article>
-
-        <article class="leg">
-          <div class="say"><i></i><div class="card"><h3>Change to the metro or a train</h3>
-            <p>Open any station to see what leaves next, each way. The name on the wall is your station’s, and the train wears its line’s colour.</p></div></div>
-          <div class="phone"><img src="img/screen-station.webp" width="692" height="1498" loading="lazy" alt="Guindy metro station with a Blue line train pulling in, and the next departures to Wimco Nagar Depot and Airport."></div>
-        </article>
+    <section class="chapter right">
+      <div class="col card">
+        <h2>Three ways from Chennai Central to the airport</h2>
+        <p>Bus, metro and train side by side, so you can pick the quickest or the cheapest.</p>
+        <ul class="ways">
+          <li><b class="plate">60</b><span><b>Bus</b>28 stops, about ₹15</span><strong>51 min</strong></li>
+          <li><b class="plate blue">Blue</b><span><b>Metro</b>13 stops, ₹40</span><strong>32 min</strong></li>
+          <li><b class="plate violet">South</b><span><b>Suburban train</b>11 stops, about ₹5</span><strong>36 min</strong></li>
+        </ul>
+        <p class="small">Timetable times. The bus and train fares are worked out by distance.</p>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="chapter left">
+      <div class="col shot">
+        <div class="card"><h2>Before you leave, compare routes</h2>
+          <p>Say where you’re going. Crosstown finds ways there by bus, metro, train and on foot, with the time, the changes and the fare for each.</p></div>
+        <div class="phone"><img src="img/screen-plan.webp" width="692" height="1498" loading="lazy" alt="The trip planner: 22 minutes by bus 41D for about 5 rupees, or 33 minutes by metro for 20 rupees."></div>
+      </div>
+    </section>
+
+    <section class="chapter right">
+      <div class="col shot">
+        <div class="card"><h2>See the buses around you</h2>
+          <p>Home opens on a map of what’s moving nearby. Each bus carries its route number and is drawn in the colours it wears on the street.</p></div>
+        <div class="phone"><img src="img/screen-home.webp" width="720" height="1600" loading="lazy" alt="The home screen, with 16 live buses on a map of central Chennai."></div>
+      </div>
+    </section>
+
+    <section class="chapter left">
+      <div class="col shot">
+        <div class="card"><h2>Follow the one you want</h2>
+          <p>Tap a bus to see where it is, when it reaches your stop and which ones come after it. If it’s running late, you’ll see by how much.</p></div>
+        <div class="phone"><img src="img/screen-track.webp" width="720" height="1600" loading="lazy" alt="Bus 17D being tracked, with a 3D picture of the bus and its arrival time."></div>
+      </div>
+    </section>
+
+    <section class="chapter right">
+      <div class="col shot">
+        <div class="card"><h2>Change to the metro</h2>
+          <p>Open any station to see what leaves next, each way. The name on the wall is your station’s, and the train wears its line’s colour.</p></div>
+        <div class="phone"><img src="img/screen-station.webp" width="692" height="1498" loading="lazy" alt="Guindy metro station with a Blue line train pulling in, and the next departures to Wimco Nagar Depot and Airport."></div>
+      </div>
+    </section>
+
+    <section class="chapter left">
+      <div class="col shot">
+        <div class="card"><h2>Or catch the suburban train</h2>
+          <p>See the next trains from your station, with the train number and every stop, so you board the right one.</p></div>
+        <div class="phone"><img src="img/screen-dark.webp" width="692" height="1498" loading="lazy" alt="Guindy suburban station in dark mode, with the next trains each way."></div>
+      </div>
+    </section>
+
+    <section class="chapter right">
+      <div class="col shot">
+        <div class="card"><h2>On board, know when to get off</h2>
+          <p>Tap “I’m riding this” and pick your stop. You’ll see the minutes and stops left, and your phone alerts you about 3 minutes before you arrive.</p></div>
+        <div class="phone"><img src="img/screen-ride.webp" width="692" height="1498" loading="lazy" alt="The ride screen: 14 minutes to Airport, arriving at 8:25 am, 4 stops left, ticket 30 rupees.">
+          <div class="note" role="img" aria-label="Example alert: Airport is next. Blue reaches Airport in about 3 minutes."><img src="img/logo.svg" alt="" width="40" height="40"><div><b>Airport is next</b><span>Blue reaches Airport in about 3 minutes.</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="chapter left">
+      <div class="col shot">
+        <div class="card"><h2>Know the fare, and where to pay it</h2>
+          <p>In Chennai you’ll see what each ticket costs, for you or your whole group. Crosstown then opens the official app that sells it.</p></div>
+        <div class="phone"><img src="img/screen-ticket.webp" width="692" height="1498" loading="lazy" alt="A metro ticket screen, with the fare for the trip and where to buy it."></div>
+      </div>
+    </section>
+
+  </div>
 
   <section class="truth" aria-labelledby="truth-h">
     <svg class="stars" id="stars" aria-hidden="true"></svg>
@@ -160,12 +186,14 @@
   <div class="parade" aria-hidden="true"><img src="img/bus.webp" alt=""><span><img src="img/metro.webp" alt=""></span><img src="img/train.webp" alt=""></div>
   <div class="base"><div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="40" height="40">Crosstown</a>
-    <p>Timetables from <a href="https://github.com/reclaimchennai/India_GTFS">India_GTFS</a>, a community project (ODbL). Live buses from <a href="https://reclaim.city">reclaim.city</a>. Places from OpenStreetMap contributors. Times and fares can change, so check with the operator when it matters.</p>
+    <p>Timetables from <a href="https://github.com/reclaimchennai/India_GTFS">India_GTFS</a>, a community project (ODbL). Live buses from <a href="https://reclaim.city">reclaim.city</a>. Map and places from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Times and fares can change, so check with the operator when it matters.</p>
     <a href="https://adarsh-pix.github.io/crosstown-privacy/">Privacy policy</a>
   </div></div>
 </footer>
 
 <script src="art.js"></script>
 <script src="site.js"></script>
+<script src="map-data.js"></script>
+<script src="map.js"></script>
 </body>
 </html>

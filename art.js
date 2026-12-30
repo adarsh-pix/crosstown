@@ -70,43 +70,5 @@
   /** All nine landmarks side by side. */
   const parade = (names, k = .8, gap = 26) => { let x = 0, s = ''; for (const n of names) { s += landmark(n, x, k); x += landmarks[n].w * k + gap; } return { s, w: x - gap }; };
 
-  /** A made-up city seen from above: streets, blocks, parks, two rivers, and buses driving the main roads. */
-  const streetMap = (w, h, seed, moving) => {
-    const r = seeded(seed), xs = [-60], ys = [-60];
-    while (xs.at(-1) < w + 60) xs.push(xs.at(-1) + 92 + r() * 62);
-    while (ys.at(-1) < h + 60) ys.push(ys.at(-1) + 84 + r() * 58);
-    const P = (i, j) => [xs[i] + 30 * Math.sin(ys[j] / 390 + i * .45), ys[j] + 26 * Math.sin(xs[i] / 310 + j * .35)];
-    const rivers = [.27, .77].map((k, n) => (x) => h * k + 120 * Math.sin(x / 330 + n * 2) + (n ? -.16 : .2) * x);
-    const f = (n) => n.toFixed(1);
-    let blocks = '', houses = '', parks = '', trees = '', small = '', big = '';
-    for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) {
-      const q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2;
-      const at = (u, v) => { u = .09 + u * .82; v = .1 + v * .8; const a = (1 - u) * (1 - v), b = u * (1 - v), c = u * v, d = (1 - u) * v; return f(a * q[0][0] + b * q[1][0] + c * q[2][0] + d * q[3][0]) + ' ' + f(a * q[0][1] + b * q[1][1] + c * q[2][1] + d * q[3][1]); };
-      const quad = (u0, v0, u1, v1) => `M${at(u0, v0)}L${at(u1, v0)}L${at(u1, v1)}L${at(u0, v1)}z`;
-      if (rivers.some((y) => Math.abs(cy - y(cx)) < 92)) continue;
-      const k = r();
-      if (k < .15) { parks += quad(0, 0, 1, 1); for (let n = 0; n < 9; n++) { const [x, y] = at(.08 + r() * .84, .1 + r() * .8).split(' '), s = 5 + r() * 6; trees += `M${x - s} ${y}a${f(s)} ${f(s)} 0 1 0 ${f(2 * s)} 0a${f(s)} ${f(s)} 0 1 0 ${f(-2 * s)} 0z`; } continue; }
-      blocks += quad(0, 0, 1, 1);
-      const nu = 2 + Math.floor(r() * 3), nv = 1 + Math.floor(r() * 3);
-      for (let a = 0; a < nu; a++) for (let b = 0; b < nv; b++) if (r() < .84) houses += quad((a + .12) / nu, (b + .14) / nv, (a + .5 + r() * .38) / nu, (b + .5 + r() * .36) / nv);
-    }
-    const line = (pts) => 'M' + pts.map((p) => f(p[0]) + ' ' + f(p[1])).join('L');
-    const down = (i) => line(ys.map((_, j) => P(i, j))), across = (j) => line(xs.map((_, i) => P(i, j)));
-    xs.forEach((_, i) => { if (i % 4 === 1) big += down(i); else small += down(i); });
-    ys.forEach((_, j) => { if (j % 5 === 2) big += across(j); else small += across(j); });
-    const flow = rivers.map((y) => { let d = ''; for (let x = -40; x <= w + 40; x += 40) d += (d ? 'L' : 'M') + x + ' ' + f(y(x)); return d; }).join('');
-    // Buses, each on a main road of its own
-    const paints = ['bmtc', 'dtc', 'best', 'wbtc', 'pmpml', 'ac', 'lowFloor'];
-    const roads = xs.map((_, i) => i).filter((i) => i % 4 === 1 && xs[i] > 0 && xs[i] < w).map(down).concat(ys.map((_, j) => j).filter((j) => j % 5 === 2 && ys[j] > 200 && ys[j] < h).map(across));
-    const buses = paints.map((p, n) => {
-      const d = roads[n * 2 % roads.length], back = n % 2, len = h / 62 * (d.startsWith('M-') && roads.indexOf(d) >= roads.length / 2 ? .5 : 1);
-      const go = moving ? `<animateMotion dur="${Math.max(24, len).toFixed(0)}s" begin="${-n * 9}s" repeatCount="indefinite" rotate="${back ? 'auto-reverse' : 'auto'}" path="${d}" ${back ? 'keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ''}/>` : '';
-      const spot = moving ? '' : ` transform="translate(${xs[1 + n % 3 * 2]} ${ys[3 + n * 4] ?? 200})"`;
-      return `<g${spot}><image href="img/marker-${p}.webp" x="-11" y="-20" width="22" height="40" transform="rotate(90)"/>${go}</g>`;
-    }).join('');
-    return `<path class="m-block" d="${blocks}"/><path class="m-house" d="${houses}"/><path class="m-park" d="${parks}"/><path class="m-tree" d="${trees}"/>
-      <path class="m-small" d="${small}"/><path class="m-bank" d="${flow}"/><path class="m-river" d="${flow}"/><path class="m-edge" d="${big}"/><path class="m-big" d="${big}"/><path class="m-dash" d="${big}"/>${buses}`;
-  };
-
-  window.Art = { landmarks, landmark, skyline, cloud, tree, lamp, parade, streetMap, seeded };
+  window.Art = { landmarks, landmark, skyline, cloud, tree, lamp, parade, seeded };
 }

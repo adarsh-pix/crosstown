@@ -10,39 +10,6 @@
     ? links.map(([name, url]) => `<a href="${url}">Get it on ${name === 'App Store' ? 'the App Store' : name}</a>`).join('')
     : '<b>Coming soon to Android and iPhone</b>';
 
-  // ---- The stop scene. Three layers each, as in the app (src/components/Arrival.tsx): stop, vehicle, what stands in front.
-  // board: middle x, middle y, width, height (% of the picture), lettering size (cqw), slant, ink. slab: where the ground ends.
-  const scenes = {
-    bus: { from: '-95%', name: 'Guindy', board: [40.95, 34.3, 53.4, 8.1, 6.4, .18, '#FFC21A'], slab: '0 0,100% 0,100% 98%,0 75.3%', says: 'Watch your bus move on the map, and see when it reaches your stop.' },
-    metro: { from: '95%', name: 'Thousand Lights', board: [50.1, 33.5, 73.1, 11, 7, -.18, '#FFFFFF'], slab: '0 0,100% 0,100% 65.5%,0 88%', says: 'See the next metro in each direction, from the current timetable.' },
-    train: { from: '95%', name: 'Chennai Egmore', board: [57.3, 38.1, 45.3, 9.9, 5, -.18, '#14161A'], slab: '0 0,100% 0,100% 65.5%,0 88%', says: 'Find the next suburban train, with its number and every stop.' },
-  };
-  const scene = $('#scene');
-  const build = (m) => {
-    const s = scenes[m], [x, y, w, h, size, slant, ink] = s.board, el = document.createElement('div');
-    el.className = 'stopview'; el.id = 'view-' + m; el.style.clipPath = `polygon(${s.slab})`; el.style.setProperty('--from', s.from);
-    if (m === 'metro') el.style.background = 'var(--blue)';
-    el.innerHTML = `<img src="img/stop-${m}.webp" alt="">
-      <div class="board" style="left:${x - w / 2}%;top:${y - h / 2}%;width:${w}%;height:${h}%;font-size:${size}cqw;color:${ink};transform:matrix(.788,${slant},0,.956,0,0)">${s.name}</div>
-      <div class="vehicle">${m === 'metro' ? '<div class="paint"></div>' : ''}<img src="img/stop-${m}-vehicle.webp" alt=""></div>
-      <img src="img/stop-${m}-front.webp" alt="">`;
-    scene.append(el); return el;
-  };
-  const pick = async (m) => {
-    document.body.dataset.mode = m;
-    $('#says').textContent = scenes[m].says;
-    for (const b of $$('.modes button')) b.setAttribute('aria-pressed', b.dataset.mode === m);
-    const el = $('#view-' + m) || build(m);
-    if (!$('.stopview.on')) el.classList.add('on'); // the first scene shows as it loads, then the vehicle pulls in
-    await Promise.all($$('img', el).map((i) => i.decode().catch(() => {})));
-    if (document.body.dataset.mode !== m) return;
-    for (const v of $$('.stopview')) v.classList.remove('on', 'go');
-    void el.offsetWidth;
-    el.classList.add('on', 'go');
-  };
-  for (const b of $$('.modes button')) b.addEventListener('click', () => pick(b.dataset.mode));
-  pick('bus');
-
   // ---- Backgrounds (drawn in art.js)
   const A = window.Art, all = Object.keys(A.landmarks);
   const strip = (svg, height, w, inner) => { svg.setAttribute('viewBox', `0 0 ${w} ${height}`); svg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); svg.innerHTML = inner; };
@@ -56,14 +23,12 @@
   };
   const w0 = () => document.documentElement.clientWidth;
   const paintSky = () => {
-    horizon($('#hero-back'), (h) => h, ['Chennai', 'Hyderabad', 'Mumbai', 'Pune', 'Delhi NCR', 'Kolkata', 'Ahmedabad', 'Bengaluru', 'Kochi'],
-      (w, h, y) => `<circle class="sun" cx="${w * .37}" cy="${y - 170}" r="92" opacity=".7"/>` + (w < 1000 ? '' : A.cloud(w * .3, 26, .9) + A.cloud(-40, h * .5, .9)));
     const parade = $('.parade'), foot = $('#foot-back'), line = parade.offsetTop + parade.offsetHeight - 14;
     horizon(foot, () => line, ['Kochi', 'Bengaluru', 'Ahmedabad', 'Kolkata', 'Delhi NCR', 'Pune', 'Mumbai', 'Hyderabad', 'Chennai'],
       (w, h, y) => `<circle class="sun" cx="${w * .74}" cy="${y - (w < 700 ? 120 : 190)}" r="${w < 700 ? 56 : 130}"/>` + (w < 700 ? '' : A.cloud(w * .56, 50, 1.2) + A.cloud(w * .82, 90, 1.5) + A.cloud(w * .68, 160, .8)), Math.min(1.35, .8 + w0() / 2600));
     foot.innerHTML += Array.from({ length: Math.ceil(w0() / 150) }, (_, i) => A.tree(60 + i * 150 + (i % 3) * 22, line, .8 + (i % 2) * .25)).join('');
   };
-    const stars = () => {
+  const stars = () => {
     const svg = $('#stars'), w = svg.clientWidth, h = svg.clientHeight, r = A.seeded(5); let s = '';
     for (let i = 0; i < w / 9; i++) s += `<circle cx="${(r() * w).toFixed(0)}" cy="${(r() * h * .8).toFixed(0)}" r="${(.6 + r() * 1.3).toFixed(1)}" opacity="${(.3 + r() * .6).toFixed(2)}"/>`;
     const x = w - Math.max(74, w * .12), k = w < 700 ? .55 : 1;
@@ -79,19 +44,8 @@
     svg.innerHTML = `<path d="${d}"/>${c}`;
   };
 
-  // The map redraws only when the width changes, or the section's height by a lot
-  const map = $('#map'); let mapped = [0, 0];
-  const drawMap = () => {
-    const w = map.clientWidth, h = map.clientHeight;
-    if (w === mapped[0] && Math.abs(h - mapped[1]) < 80) return;
-    mapped = [w, h]; map.setAttribute('viewBox', `0 0 ${w} ${h}`); map.setAttribute('preserveAspectRatio', 'xMidYMin slice');
-    map.innerHTML = A.streetMap(w, h, 7, !still);
-  };
-  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) map.unpauseAnimations(); else map.pauseAnimations(); });
-  seen.observe(map);
   let wide = 0;
-  const sized = new ResizeObserver(() => { drawMap(); if (w0() !== wide) { wide = w0(); paintSky(); stars(); net(); } });
-  sized.observe(map); sized.observe($('.hero')); sized.observe($('footer'));
+  new ResizeObserver(() => { if (w0() !== wide) { wide = w0(); paintSky(); stars(); net(); } }).observe($('footer'));
 
   // ---- What the app does, six lines of six
   const features = [
@@ -151,8 +105,6 @@
     ['steps', 'Your trip, step by step', 'Each walk and ride, with times and the fare.', 1498, 692],
     ['line', 'A whole line', 'Nine trains heading to Wimco Nagar Depot right now.', 1498, 692],
     ['metro', 'Metro', 'Stations near you, and today’s timetable notice.', 1600, 720],
-    ['dark', 'Dark mode', 'Guindy’s suburban station, easy on the eyes at night.', 1498, 692],
-    ['ticket', 'A metro ticket', 'The fare for your trip, and where to buy it.', 1498, 692],
     ['fares', 'All ticket prices', 'Every fare for buses, metro and trains.', 1600, 720],
     ['city', 'Your city', 'Pick one, download it once, and go.', 1498, 692],
   ];
@@ -161,35 +113,6 @@
   const slide = (n) => reel.scrollBy({ left: n * 292 * Math.max(1, Math.floor(reel.clientWidth / 440)), behavior: still ? 'auto' : 'smooth' });
   $('#prev').addEventListener('click', () => slide(-1)); $('#next').addEventListener('click', () => slide(1));
   reel.addEventListener('keydown', (e) => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); slide(n); } });
-
-  // ---- The route line joins the stops with 45 degree bends, and the bus drives down it as you scroll.
-  const route = $('#route'), rider = $('.rider'), bus1 = $('.busline'), metro1 = $('.metroline');
-  let length = 0, last = 0;
-  const join = (pts) => pts.map(([x, y], i) => {
-    if (!i) return `M${x} ${y}`;
-    const [px, py] = pts[i - 1], d = Math.abs(x - px), mid = (y + py) / 2;
-    return `V${mid - d / 2}L${x} ${mid + d / 2}V${y}`;
-  }).join('');
-  const lay = () => {
-    const o = route.getBoundingClientRect();
-    const pts = $$('.say i', route).map((i) => { const r = i.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]; });
-    const end = pts.at(-1);
-    bus1.setAttribute('d', join([[pts[0][0], 0], ...pts]));
-    $('.case').setAttribute('d', join([[pts[0][0], 0], ...pts, [end[0], o.height]]));
-    metro1.setAttribute('d', `M${end[0]} ${end[1]}V${o.height}`);
-    length = bus1.getTotalLength(); last = end[1];
-    drive();
-  };
-  const at = (y) => { let a = 0, b = length; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (bus1.getPointAtLength(m).y < y) a = m; else b = m; } return a; };
-  const drive = () => {
-    if (!length) return;
-    const y = still ? 60 : Math.min(last - 62, Math.max(30, innerHeight * .55 - route.getBoundingClientRect().top));
-    const l = at(y), p = bus1.getPointAtLength(l), a = bus1.getPointAtLength(Math.max(0, l - 24)), b = bus1.getPointAtLength(Math.min(length, l + 24));
-    rider.style.transform = `translate(${p.x}px,${p.y}px) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90}deg)`;
-  };
-  const resized = new ResizeObserver(lay); resized.observe(route);
-  let queued = false;
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; drive(); }); } }, { passive: true });
 
   // ---- The cities. Each bus is one picture holding 72 views, 5 degrees apart (src/components/BusModel.tsx).
   const cities = [
@@ -211,21 +134,35 @@
     model.style.backgroundPosition = `${(v % 8) / 7 * 100}% ${Math.floor(v / 8) / 8 * 100}%`;
     model.setAttribute('aria-valuenow', v * 5);
   };
-  const swing = () => {
+  /** Turns the bus to a view over some time, slowing down on the way. */
+  const glide = (to, time, ease) => {
     cancelAnimationFrame(spin);
-    if (still) { view = FACING; return show(); }
-    const t0 = performance.now(), step = (t) => {
-      const k = Math.min(1, Math.max(0, t - t0) / 1700);
-      view = FACING - 44 * (1 - k) ** 3; show();
+    const from = view, t0 = performance.now(), step = (t) => {
+      const k = Math.min(1, Math.max(0, t - t0) / time);
+      view = from + (to - from) * ease(k); show();
       if (k < 1) spin = requestAnimationFrame(step);
     };
     spin = requestAnimationFrame(step);
   };
+  /** Once round, from facing you to facing you. */
+  const swing = () => { view = FACING; show(); if (!still) glide(FACING + VIEWS, 1700, (k) => 1 - (1 - k) ** 3); };
   /** The city's landmark, behind its bus. */
   const drawPlace = (name) => {
     const k = Math.min(2.1, 620 / A.landmarks[name].w), w = A.landmarks[name].w * k;
     strip($('#place'), 460, 760, A.cloud(30, 110, .9) + A.cloud(612, 60, 1.05) + `<g transform="translate(0 290)">${A.skyline(760, 170, all.indexOf(name) + 30, .8)}</g>`
       + `<g transform="translate(${380 - w / 2} 260)">${A.landmark(name, 0, k)}</g>` + [40, 118, 640, 716].map((x, i) => A.tree(x, 460, 1 + (i % 2) * .3)).join('') + A.lamp(172, 460) + A.lamp(566, 460));
+  };
+  const sheets = {};
+  /** Loads a bus's views, once. */
+  const sheet = (paint) => {
+    if (!sheets[paint]) { const im = new Image(); im.src = `img/spin-${paint}.webp`; sheets[paint] = im; }
+    return sheets[paint].decode().catch(() => { delete sheets[paint]; });
+  };
+  /** The other cities' buses, one after another, so each is ready before it's picked. Not when the phone is saving data. */
+  const loadRest = async () => {
+    for (const [, paint] of cities) new Image().src = `img/pose-${paint}.webp`;
+    if (navigator.connection?.saveData) return;
+    for (const [, paint] of cities) await sheet(paint);
   };
   const choose = async (i) => {
     const [name, paint, color, info] = cities[i], src = `img/spin-${paint}.webp`;
@@ -233,23 +170,35 @@
     [...list.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
     section.style.setProperty('--livery', color); section.style.setProperty('--liveryon', '#fff');
     $('#cname').textContent = name; $('#cinfo').textContent = info; drawPlace(name);
-    const im = new Image(); im.src = src; await im.decode().catch(() => {});
+    // A small picture of the bus stands in until its 72 views are here
+    cancelAnimationFrame(spin); view = FACING; model.classList.add('waiting'); model.style.setProperty('--pose', `url(img/pose-${paint}.webp)`);
+    await sheet(paint);
     if (wanted !== src) return;
-    model.style.backgroundImage = `url(${src})`; swing();
+    model.style.backgroundImage = `url(${src})`; model.classList.remove('waiting'); swing();
   };
   list.innerHTML = cities.map(([n]) => `<button type="button">${n}</button>`).join('');
-  [...list.children].forEach((b, i) => b.addEventListener('click', () => choose(i)));
+  [...list.children].forEach((b, i) => { b.addEventListener('click', () => choose(i)); b.addEventListener('pointerenter', () => { sheet(cities[i][1]); }); });
   show();
   $('#cname').textContent = cities[0][0]; $('#cinfo').textContent = cities[0][3];
   section.style.setProperty('--livery', cities[0][2]); section.style.setProperty('--liveryon', '#fff');
   list.children[0].setAttribute('aria-pressed', true); drawPlace(cities[0][0]);
   // The pictures are large, so the first one loads only as the section comes near
-  const near = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { near.disconnect(); if (!wanted) choose(0); } }, { rootMargin: '300px' });
+  const near = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { near.disconnect(); (wanted ? Promise.resolve() : choose(0)).then(loadRest); } }, { rootMargin: '300px' });
   near.observe(model);
-  let grab = null;
-  model.addEventListener('pointerdown', (e) => { cancelAnimationFrame(spin); grab = [e.clientX, view]; model.setPointerCapture(e.pointerId); });
-  model.addEventListener('pointermove', (e) => { if (grab) { view = grab[1] - (e.clientX - grab[0]) / (model.clientWidth / (VIEWS * .7)); show(); } });
-  for (const t of ['pointerup', 'pointercancel']) model.addEventListener(t, () => { grab = null; });
+  let grab = null, trail = [];
+  model.addEventListener('pointerdown', (e) => { cancelAnimationFrame(spin); grab = [e.clientX, view]; trail = []; model.setPointerCapture(e.pointerId); });
+  model.addEventListener('pointermove', (e) => {
+    if (!grab) return;
+    view = grab[1] - (e.clientX - grab[0]) / (model.clientWidth / (VIEWS * .7)); show();
+    trail = [...trail.filter(([t]) => e.timeStamp - t < 100), [e.timeStamp, view]];
+  });
+  // Let go: it carries on at the finger's speed and slows evenly until it stands still (as in the app)
+  for (const t of ['pointerup', 'pointercancel']) model.addEventListener(t, (e) => {
+    if (!grab) return; grab = null;
+    const p = trail.filter(([t0]) => e.timeStamp - t0 < 100), a = p[0], b = p.at(-1), v = p.length > 1 && b[0] > a[0] ? Math.max(-.15, Math.min(.15, (b[1] - a[1]) / (b[0] - a[0]))) : 0;
+    if (still || Math.abs(v) < .004) return;
+    const time = 700 + 9000 * Math.abs(v); glide(Math.round(view + v * time / 2), time, (k) => k * (2 - k));
+  });
   model.addEventListener('keydown', (e) => {
     const d = { ArrowRight: 2, ArrowUp: 2, ArrowLeft: -2, ArrowDown: -2 }[e.key];
     if (d) { e.preventDefault(); cancelAnimationFrame(spin); view += d; show(); }
